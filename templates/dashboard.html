@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banking Dashboard</title>
+  <link rel="stylesheet" href="{{url_for('static',filename='dashboard.css')}}" />
+</head>
+<body>
+  <div class="dashboard">
+    <nav class="sidebar">
+      <h2>MyBank</h2>
+      {{uname}}
+      <ul>
+        <li><a href="{{url_for('deposit')}}">Deposit</a></li>
+        <li><a href="{{url_for('withdraw')}}">Withdraw</a></li>
+        <li><a href="{{url_for('balance')}}">Balance</a></li>
+        <li><a href="{{url_for('statementsdata')}}">Statements</a></li>
+        <li><a href="{{url_for('logout')}}">Logout</a></li>
+        <li><a href="{{url_for('accdelete')}}" class="danger">Delete Account</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <section id="deposit">
+        <h2>Deposit</h2>
+        <p>Deposit funds into your account.</p>
+      </section>
+
+      <section id="withdraw">
+        <h2>Withdraw</h2>
+        <p>Withdraw funds from your account.</p>
+      </section>
+
+      <section id="balance">
+        <h2>Balance</h2>
+        <p>Your current balance is: $0.00</p>
+      </section>
+
+      <section id="statements">
+        <h2>Statements</h2>
+        <p>View your recent transactions and statements.</p>
+      </section>
+
+      <section id="logout">
+        <h2>Logout</h2>
+        <p>You have been logged out.</p>
+      </section>
+
+      <section id="accountdelete">
+        <h2>Delete Account</h2>
+        <p><strong>Warning:</strong> This action is irreversible.</p>
+        <button onclick="confirmDelete()">Delete My Account</button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function confirmDelete() {
+      if (confirm("Are you sure you want to delete your account? This cannot be undone.")) {
+        alert("Account deleted.");
+        // Redirect or trigger API call
+      }
+    }
+  </script>
+</body>
+</html>
